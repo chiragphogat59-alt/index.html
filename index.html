@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Senorita 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e8,#ffeaf8,#e8ddff);
+position:relative;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#ffffff55 2px,transparent 3px);
+background-size:80px 80px;
+animation:bgMove 25s linear infinite;
+}
+
+@keyframes bgMove{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+.glass{
+width:92%;
+max-width:760px;
+padding:35px;
+border-radius:30px;
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(18px);
+box-shadow:0 20px 45px rgba(0,0,0,.18);
+text-align:center;
+z-index:10;
+animation:popup 1.2s;
+}
+
+@keyframes popup{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-family:Sacramento,cursive;
+font-size:65px;
+color:#ff4d88;
+}
+
+.quote{
+margin:15px;
+font-size:18px;
+color:#7444ff;
+}
+
+.envelope{
+width:280px;
+height:180px;
+margin:25px auto;
+background:#ff78a7;
+border-radius:15px;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+transition:.8s;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+background:#ff5d94;
+transform:rotate(45deg);
+top:-115px;
+left:40px;
+}
+
+.letter{
+position:absolute;
+left:12px;
+right:12px;
+top:20px;
+bottom:10px;
+background:white;
+border-radius:12px;
+padding:15px;
+transform:translateY(120%);
+transition:1s;
+overflow:auto;
+}
+
+.envelope.open .letter{
+transform:translateY(0);
+}
+
+button{
+padding:15px 28px;
+margin:10px;
+border:none;
+border-radius:50px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#openBtn{
+background:#ff4d88;
+color:white;
+}
+
+#memoryBtn{
+background:#7d5cff;
+color:white;
+}
+
+#yesBtn{
+background:#ff4d88;
+color:white;
+}
+
+#noBtn{
+background:white;
+color:#ff4d88;
+}
+
+#memory{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#ffffff99;
+border-radius:20px;
+line-height:1.8;
+}
+
+#success{
+display:none;
+margin-top:25px;
+animation:fade .8s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+.flowers span,
+.hearts span{
+position:absolute;
+bottom:-50px;
+animation:floatUp linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:48px;
+}
+
+.glass{
+padding:22px;
+}
+
+.envelope{
+width:240px;
+height:160px;
+}
+
+button{
+width:100%;
+margin:8px 0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="flowers"></div>
+<div class="hearts"></div>
+
+<div class="glass">
+
+<h1>🌷 My Senorita 🌷</h1>
+
+<p class="quote">
+I know I irritate you sometimes... but losing your smile hurts me more than anything. 💖
+</p>
+
+<div class="envelope" id="envelope">
+
+<div class="letter">
+
+<h2 style="color:#ff4d88;">💌 My Apology</h2>
+
+<p id="typing"></p>
+
+</div>
+
+</div>
+
+<button id="openBtn">💌 Open My Letter</button>
+
+<button id="memoryBtn">🌷 One More Thing...</button>
+
+<div id="memory">
+
+You are one of the sweetest people I know.
+
+I'm really sorry if my teasing or jokes made you upset.
+
+I never wanted to hurt your feelings.
+
+Your friendship means a lot to me and I'll always try to make you smile instead.
+
+❤️🌷
+
+</div>
+
+<div id="question" style="margin-top:30px;">
+
+<h2 style="color:#6a40ff;">
+Will You Forgive Me?
+</h2>
+
+<button id="yesBtn">
+Yes 💖
+</button>
+
+<button id="noBtn">
+Still Angry 😤
+</button>
+
+</div>
+
+<div id="success">
+
+<h1>🥹💖</h1>
+
+<h2 style="color:#ff4d88;">
+Thank You My Senorita 🌷
+</h2>
+
+<p>
+Thank you for giving me another chance.
+I promise I'll annoy you a little less and make you smile a lot more. ❤️
+</p>
+
+</div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+/* =========================
+   LOADER / ENVELOPE LOGIC
+========================= */
+
+const envelope = document.getElementById("envelope");
+const openBtn = document.getElementById("openBtn");
+const memoryBtn = document.getElementById("memoryBtn");
+const memory = document.getElementById("memory");
+
+openBtn.addEventListener("click", () => {
+    envelope.classList.add("open");
+    typeWriter();
+});
+
+/* =========================
+   TYPEWRITER TEXT
+========================= */
+
+const text = `Hi My Senorita 🌷,
+
+I'm really sorry for irritating you sometimes.
+
+I never meant to hurt your feelings.
+
+You are truly special to me.
+
+I promise to be more careful and better.
+
+Please forgive me ❤️`;
+
+let i = 0;
+const typing = document.getElementById("typing");
+
+function typeWriter() {
+    if (i < text.length) {
+        typing.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+/* =========================
+   MEMORY BUTTON
+========================= */
+
+memoryBtn.addEventListener("click", () => {
+    if (memory.style.display === "block") {
+        memory.style.display = "none";
+    } else {
+        memory.style.display = "block";
+    }
+});
+
+/* =========================
+   FLOATING HEARTS + FLOWERS
+========================= */
+
+const hearts = document.querySelector(".hearts");
+const flowers = document.querySelector(".flowers");
+
+function createHeart() {
+    const span = document.createElement("span");
+    span.innerHTML = ["💖","💕","❤️"][Math.floor(Math.random()*3)];
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.fontSize = (15 + Math.random()*20) + "px";
+    span.style.animationDuration = (5 + Math.random()*5) + "s";
+    hearts.appendChild(span);
+
+    setTimeout(() => span.remove(), 10000);
+}
+
+function createFlower() {
+    const span = document.createElement("span");
+    span.innerHTML = "🌷";
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.fontSize = (18 + Math.random()*25) + "px";
+    span.style.animationDuration = (6 + Math.random()*6) + "s";
+    flowers.appendChild(span);
+
+    setTimeout(() => span.remove(), 12000);
+}
+
+setInterval(createHeart, 500);
+setInterval(createFlower, 800);
+
+/* =========================
+   RUN AWAY BUTTON 😤
+========================= */
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+});
+
+/* =========================
+   YES BUTTON + CONFETTI
+========================= */
+
+const yesBtn = document.getElementById("yesBtn");
+const question = document.getElementById("question");
+const success = document.getElementById("success");
+
+yesBtn.addEventListener("click", () => {
+    question.style.display = "none";
+    success.style.display = "block";
+    startConfetti();
+});
+
+/* =========================
+   SIMPLE CONFETTI
+========================= */
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti() {
+    for (let i = 0; i < 120; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * -canvas.height,
+            r: Math.random() * 6 + 2,
+            d: Math.random() * 10 + 5
+        });
+    }
+    draw();
+}
+
+function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#ff4d88";
+
+    pieces.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+
+        p.y += p.d;
+        if (p.y > canvas.height) p.y = 0;
+    });
+
+    requestAnimationFrame(draw);
+}
+
+</script>
+
+</body>
+</html>
